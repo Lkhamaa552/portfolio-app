@@ -1,4 +1,27 @@
-import { profile, education, skills, languages } from '../data';
+import useFetch from '../hooks/useFetch';
+import { profile, education, skills, languages, GITHUB_USER } from '../data';
+
+// Small card with my live GitHub profile (avatar, bio, followers)
+function GitHubProfile() {
+  const { data: user, loading, error } = useFetch(`https://api.github.com/users/${GITHUB_USER}`);
+
+  if (loading) return <section className="card"><p className="loading">Loading GitHub profile…</p></section>;
+  if (error) return <section className="card"><p className="error-box">GitHub profile unavailable. {error}</p></section>;
+
+  return (
+    <section className="card gh-profile">
+      <img src={user.avatar_url} alt={'GitHub avatar of ' + (user.name || user.login)} width="88" height="88" />
+      <div>
+        <h2>{user.name || user.login}</h2>
+        <p>{user.bio || 'Computer Engineering student at Gachon University.'}</p>
+        <p className="muted">
+          {user.followers} followers · {user.following} following · {user.public_repos} public repos
+        </p>
+        <a href={user.html_url} target="_blank" rel="noopener">@{user.login} on GitHub ↗</a>
+      </div>
+    </section>
+  );
+}
 
 function About() {
   return (
@@ -12,6 +35,8 @@ function About() {
           <p className="muted">📍 {profile.location}</p>
         </div>
       </section>
+
+      <GitHubProfile />
 
       <section className="card">
         <h2>Education</h2>
