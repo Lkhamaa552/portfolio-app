@@ -1,3 +1,4 @@
+export const GITHUB_USER = 'Lkhamaa552';
 // All my data in one place. Pages read from here instead of hardcoding it in JSX.
 
 export const profile = {
