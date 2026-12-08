@@ -21,12 +21,10 @@ export const education = [
     degree: 'B.S. in Computer Engineering',
     school: 'Gachon University, South Korea',
     years: '2026 – present',
-    notes: ['Courses include Web Programming and Operating Systems.', 'Team project: LIFEOS, a personal deadline tracker.']
-  }
+        notes: ['Courses include Web Programming and Operating Systems.', 'Team project: LIFEOS, a personal deadline tracker.', 'Built my first Node.js HTTP server (node-lab).']  }
 ];
 
-export const skills = ['HTML & CSS', 'JavaScript', 'React', 'React Router', 'Git & GitHub', 'Web Accessibility', 'Teamwork'];
-
+export const skills = ['HTML & CSS', 'JavaScript', 'React', 'React Router', 'Node.js', 'npm', 'Git & GitHub', 'Web Accessibility', 'Teamwork'];
 export const languages = [
   { name: 'Mongolian', level: 'Native', percent: 100 },
   { name: 'English', level: 'IELTS 6.5', percent: 72 },
